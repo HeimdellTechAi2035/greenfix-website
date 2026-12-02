@@ -1672,7 +1672,7 @@ def render_footer():
         <div class="footer-bottom">
             <p><strong>{BUSINESS_NAME}</strong> &mdash; Property Maintenance &amp; Exterior Care across Preston.</p>
             <p>{INSURANCE} &middot; {TRAINED} &middot; {WASTE_CARRIER} &middot; Prices shown are guide prices only.</p>
-            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">03330 411938</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
+            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">03330 411938</a> &middot; Andrew direct: <a href="tel:+447447804597">07447 804597</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
         </div>
     </footer>
 """
