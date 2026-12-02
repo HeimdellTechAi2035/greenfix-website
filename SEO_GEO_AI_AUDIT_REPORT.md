@@ -49,7 +49,7 @@ The current homepage is broadly average for local SEO and AI search readiness. T
 - NAP is consistent on the homepage and in JSON-LD:
   - Business name: `GreenFix Exterior Care`
   - Email: `admin@greenfixexterior-care.co.uk`
-  - Phone: `07447804597`
+  - Phone: `03330 411938`
   - Website: `https://greenfixexterior-care.co.uk/`
 - There is an `Areas We Cover` section with the requested towns.
 - Location-based service phrases appear, but could be stronger and more keyword-focused.
@@ -100,7 +100,7 @@ The current homepage is broadly average for local SEO and AI search readiness. T
 - The FAQ answers are generally helpful but the visible FAQ has one broken heading character and inconsistent phrasing (`â“ How much does it cost?`).
 - The `Who We Work With` section is strong for trust and targeting.
 - The `Areas We Cover` section is present, but the copy should include the full list in sentences, not only cards.
-- The portal explanation is present, but the wording could be more explicit: "Approved clients request portal access via the quote form or by calling 07447804597."
+- The portal explanation is present, but the wording could be more explicit: "Approved clients request portal access via the quote form or by calling 03330 411938."
 
 ## Conversion Findings
 
