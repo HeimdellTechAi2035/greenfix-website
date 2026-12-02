@@ -20,8 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DOMAIN = "https://greenfixexterior-care.co.uk"
 BUSINESS_NAME = "GreenFix"
-PHONE_DISPLAY = "07447804597"
-PHONE_TEL = "+447447804597"
+PHONE_DISPLAY = "03330 411938"
+PHONE_TEL = "+443330411938"
 EMAIL = "admin@greenfixexterior-care.co.uk"
 WINTER_PATH = "/winter-property-maintenance-preston"
 GRITTING_SERVICE = "Salt Spreading & Gritting"
@@ -32,10 +32,7 @@ DRAINAGE_SERVICE = "Blocked Drains & Drainage"
 RESEALING_SERVICE = "Window & Door Resealing"
 WINTER_QUOTE = f"/?service={quote(WINTER_SERVICE)}#quote-form"
 GRITTING_QUOTE = f"/?service={quote(GRITTING_SERVICE)}#quote-form"
-GRITTING_WHATSAPP = (
-    f"https://wa.me/{PHONE_TEL.lstrip('+')}?text="
-    + quote("Hi Greenfix, please can I get a domestic gritting quote? Home postcode: ")
-)
+GRITTING_WHATSAPP = "mailto:admin@greenfixexterior-care.co.uk?subject=" + quote("Domestic gritting quote") + "&body=" + quote("Hi GreenFix, please can I get a domestic gritting quote? Home postcode: ")  # name kept; now an email link
 ADDRESS_LOCALITY = "Preston"
 ADDRESS_REGION = "Lancashire"
 # Towns confirmed by the owner: Penwortham, Fulwood and Leyland on 2 Oct 2026;
@@ -101,7 +98,7 @@ GOOGLE_MAPS_EMBED_SRC = (
 )
 
 COMPLAINTS_STEPS = [
-    ("Contact us", f"Call or WhatsApp {PHONE_DISPLAY}, or email {EMAIL}, as soon as possible after noticing the issue. Please describe the problem and include photos if you can."),
+    ("Contact us", f"Call {PHONE_DISPLAY}, or email {EMAIL}, as soon as possible after noticing the issue. Please describe the problem and include photos if you can."),
     ("We respond within 24 hours", "We'll acknowledge your complaint and arrange to inspect the work, in person or from photos."),
     ("We put it right", "Where we're at fault, we return to correct the work at no extra charge, on a timeframe agreed directly with you."),
     ("If we can't agree a resolution", "You can raise the matter with the Citizens Advice consumer service or your local Trading Standards office for independent advice."),
@@ -337,14 +334,14 @@ SERVICES = [
         meta_title="Garden Clearance & Tidy-Ups Preston | From £80 | GreenFix",
         meta_description="Garden clearance and tidy-ups in Preston for overgrown gardens. Cutting back, weeding, mowing and waste taken away. From £80.",
         intro="Garden clearance and a garden tidy-up are the same one-off reset, from £80 per visit (guide price only), not a routine visit. It is for gardens that have been left, overgrown, or that need bringing back under control before regular maintenance can take over. We clear overgrown beds, cut back shrubs and brambles, remove weeds, and take away everything we clear, leaving a garden that is manageable again. The final price depends on the size of the garden and how much work is needed, and is confirmed after a free assessment.",
-        sections=[{'heading': 'What a garden tidy-up includes', 'paragraphs': ['The guide price is from £80 per visit. That is the starting point for a straightforward tidy-up, not a fixed quote. Garden size, access and how much work is actually needed all change the price. Nothing on this site is a fixed quote until the job has been seen, and the figure is confirmed after a free assessment.', 'On the visit we clear overgrown beds, cut back shrubs and brambles, remove weeds, and take away everything that is cleared. Beds, borders and lawns are cut back as a full reset rather than a partial tidy. The growth this service already covers is brambles, self-seeded growth, dead plants and overgrown shrubs, plus weeds in beds and borders.', 'An overgrown garden usually has several of those problems at once. Grass may be too long for a normal mow. Beds can be lost under weeds and self-seeded growth. Shrubs may have spread well beyond their space, and debris can have built up. A standard fortnightly maintenance visit is not the right first step when there is that much to do. The tidy-up is the reset for that situation.', 'Most gardens can be reset in a single visit. A very large or badly overgrown garden may need a second visit, including where the lawn has to be brought back to a manageable length over more than one cut. We confirm that after a free look, once you have told us the current state of the garden.', 'Green waste, cuttings and cleared material are removed and disposed of properly. GreenFix is an Environment Agency registered waste carrier, so what we clear is not left in bags for you to sort out.']}, {'heading': 'Typical tidy-up jobs', 'paragraphs': ['People ask for a tidy-up when a garden has been neglected, after a house move, or when it has been left unattended for a long time. In Fulwood the same one-off visit is used between tenancies. The work is available across Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale.', 'Depending on the garden, a tidy-up can include cutting back brambles and overgrown shrubs, clearing weeds from beds and borders, cutting back self-seeded growth and dead plants, and bringing an overgrown lawn back to a length that can be mowed. If the grass is too long for a single pass, that can take more than one cut. What is cut is taken away rather than left in piles.', 'Once the garden is manageable, regular garden maintenance is the ongoing upkeep: mowing, edging, weeding beds and borders, light pruning and seasonal work, from £40 a visit as a guide. Lawn mowing on its own starts from £20 a cut, with edging included. Hedge trimming starts from £40. Those are separate jobs with their own guide prices, quoted before work starts.'], 'html': '<p>See <a href="/garden-maintenance">garden maintenance</a>, <a href="/lawn-mowing">lawn mowing</a> and <a href="/hedge-trimming">hedge trimming</a>.</p>'}, {'heading': 'How quoting works', 'paragraphs': ['Call or WhatsApp 07447804597, or use the quote form. Tell us the current state of the garden: which of the beds, the lawn and the shrubs need work, and how we get into the garden. We respond within 24 hours.', 'If you have photos, WhatsApp them to 07447804597 for a faster quote. We respond the same day when photos are sent that way. The from £80 price is the starting point for a straightforward tidy-up. Most jobs are quoted individually, because the size of the garden and the amount of clearing change the time on site.', 'A preferred date on the form is not a guaranteed slot. We call or text to confirm a visit before it is booked. Prices shown are guide prices only.']}, {'heading': 'Areas we cover', 'paragraphs': ['GreenFix visits the property. Garden tidy-ups and garden clearance are carried out in Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. The registered office is 11 Lower Croft, Penwortham, Preston PR1 9DJ. There is no customer reception at that address.'], 'local': True, 'html': '<p>Local pages: <a href="/penwortham">Penwortham</a>, <a href="/fulwood">Fulwood</a>, <a href="/leyland">Leyland</a>, <a href="/cottam">Cottam</a>, <a href="/ingol">Ingol</a>, <a href="/lea">Lea</a>, <a href="/ashton-on-ribble">Ashton-on-Ribble</a>, <a href="/hutton">Hutton</a>, <a href="/longton">Longton</a> and <a href="/walton-le-dale">Walton-le-Dale</a>.</p>'}, {'heading': 'After the tidy-up', 'paragraphs': ['Many clients book a one-off tidy-up first and then move onto a regular garden maintenance round once the garden is back under control. The initial reset is the heavy work. The regular visit is what keeps the garden that way afterwards.', 'Monthly garden maintenance plans are paid monthly. They are set up by Direct Debit, with no contract lock-in, and you can cancel any time. The Lawn package is £39 a month for an average-sized garden: fortnightly lawn mowing and edging, with cuttings cleared. Silver is £59 a month and Gold is £79 a month. Silver and Gold are fortnightly visits. Silver adds hedge trimming (up to 3 hedges). Gold adds weeding of beds and borders, and seasonal tidy-ups are included in Gold.', 'A garden that has been left still starts with the one-off tidy-up from £80. The monthly plans are for keeping a garden that is already in reasonable shape.'], 'html': '<p><a href="/garden-maintenance-subscription">See monthly garden maintenance plans</a>.</p>'}],
+        sections=[{'heading': 'What a garden tidy-up includes', 'paragraphs': ['The guide price is from £80 per visit. That is the starting point for a straightforward tidy-up, not a fixed quote. Garden size, access and how much work is actually needed all change the price. Nothing on this site is a fixed quote until the job has been seen, and the figure is confirmed after a free assessment.', 'On the visit we clear overgrown beds, cut back shrubs and brambles, remove weeds, and take away everything that is cleared. Beds, borders and lawns are cut back as a full reset rather than a partial tidy. The growth this service already covers is brambles, self-seeded growth, dead plants and overgrown shrubs, plus weeds in beds and borders.', 'An overgrown garden usually has several of those problems at once. Grass may be too long for a normal mow. Beds can be lost under weeds and self-seeded growth. Shrubs may have spread well beyond their space, and debris can have built up. A standard fortnightly maintenance visit is not the right first step when there is that much to do. The tidy-up is the reset for that situation.', 'Most gardens can be reset in a single visit. A very large or badly overgrown garden may need a second visit, including where the lawn has to be brought back to a manageable length over more than one cut. We confirm that after a free look, once you have told us the current state of the garden.', 'Green waste, cuttings and cleared material are removed and disposed of properly. GreenFix is an Environment Agency registered waste carrier, so what we clear is not left in bags for you to sort out.']}, {'heading': 'Typical tidy-up jobs', 'paragraphs': ['People ask for a tidy-up when a garden has been neglected, after a house move, or when it has been left unattended for a long time. In Fulwood the same one-off visit is used between tenancies. The work is available across Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale.', 'Depending on the garden, a tidy-up can include cutting back brambles and overgrown shrubs, clearing weeds from beds and borders, cutting back self-seeded growth and dead plants, and bringing an overgrown lawn back to a length that can be mowed. If the grass is too long for a single pass, that can take more than one cut. What is cut is taken away rather than left in piles.', 'Once the garden is manageable, regular garden maintenance is the ongoing upkeep: mowing, edging, weeding beds and borders, light pruning and seasonal work, from £40 a visit as a guide. Lawn mowing on its own starts from £20 a cut, with edging included. Hedge trimming starts from £40. Those are separate jobs with their own guide prices, quoted before work starts.'], 'html': '<p>See <a href="/garden-maintenance">garden maintenance</a>, <a href="/lawn-mowing">lawn mowing</a> and <a href="/hedge-trimming">hedge trimming</a>.</p>'}, {'heading': 'How quoting works', 'paragraphs': ['Call 03330 411938, or use the quote form. Tell us the current state of the garden: which of the beds, the lawn and the shrubs need work, and how we get into the garden. We respond within 24 hours.', 'If you have photos, email them to admin@greenfixexterior-care.co.uk for a faster quote. We respond the same day when photos are sent that way. The from £80 price is the starting point for a straightforward tidy-up. Most jobs are quoted individually, because the size of the garden and the amount of clearing change the time on site.', 'A preferred date on the form is not a guaranteed slot. We call or text to confirm a visit before it is booked. Prices shown are guide prices only.']}, {'heading': 'Areas we cover', 'paragraphs': ['GreenFix visits the property. Garden tidy-ups and garden clearance are carried out in Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. The registered office is 11 Lower Croft, Penwortham, Preston PR1 9DJ. There is no customer reception at that address.'], 'local': True, 'html': '<p>Local pages: <a href="/penwortham">Penwortham</a>, <a href="/fulwood">Fulwood</a>, <a href="/leyland">Leyland</a>, <a href="/cottam">Cottam</a>, <a href="/ingol">Ingol</a>, <a href="/lea">Lea</a>, <a href="/ashton-on-ribble">Ashton-on-Ribble</a>, <a href="/hutton">Hutton</a>, <a href="/longton">Longton</a> and <a href="/walton-le-dale">Walton-le-Dale</a>.</p>'}, {'heading': 'After the tidy-up', 'paragraphs': ['Many clients book a one-off tidy-up first and then move onto a regular garden maintenance round once the garden is back under control. The initial reset is the heavy work. The regular visit is what keeps the garden that way afterwards.', 'Monthly garden maintenance plans are paid monthly. They are set up by Direct Debit, with no contract lock-in, and you can cancel any time. The Lawn package is £39 a month for an average-sized garden: fortnightly lawn mowing and edging, with cuttings cleared. Silver is £59 a month and Gold is £79 a month. Silver and Gold are fortnightly visits. Silver adds hedge trimming (up to 3 hedges). Gold adds weeding of beds and borders, and seasonal tidy-ups are included in Gold.', 'A garden that has been left still starts with the one-off tidy-up from £80. The monthly plans are for keeping a garden that is already in reasonable shape.'], 'html': '<p><a href="/garden-maintenance-subscription">See monthly garden maintenance plans</a>.</p>'}],
         cards=[
             ("Full Garden Reset", "Overgrown beds, borders and lawns cleared and cut back in a single visit, not a partial tidy."),
             ("Cutting Back & Clearing", "Brambles, self-seeded growth, dead plants and overgrown shrubs cut back and cleared."),
             ("All Waste Removed", f"Everything we clear is taken away and disposed of responsibly — we're a {WASTE_CARRIER}, so nothing is left in bags for you to sort out."),
             ("A Fresh Starting Point", "Once a garden's been reset, we can set up a regular garden maintenance round to keep it that way."),
         ],
-        faqs=[('How is this different from garden maintenance?', "A garden tidy-up is a one-off deep clear for a garden that's become overgrown or neglected. Garden maintenance is the regular, ongoing upkeep that keeps a garden looking good once it's already in reasonable shape."), ('Do you take away everything you clear?', "Yes. All green waste, cuttings and cleared material is removed and disposed of properly — we're a Environment Agency registered Waste Carrier."), ('Can you deal with a very overgrown or neglected garden?', "Yes, this is exactly the job a garden tidy-up is for. Tell us the current state of the garden when you call and we'll quote accordingly."), ('Can I set up regular maintenance after the tidy-up?', 'Yes, many clients book a one-off tidy-up first and then move onto a regular garden maintenance round once the garden is back under control.'), ('How much does a garden tidy-up cost?', 'From £80 per visit as a guide price. The final price depends on the size of the garden and how much needs clearing, and is confirmed after a free assessment. Most jobs are quoted individually.'), ('Which areas do you cover for garden tidy-ups and garden clearance?', 'Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale.'), ('Is garden clearance the same as a garden tidy-up?', 'Yes. Garden clearance is the same one-off service as a garden tidy-up, from £80 per visit as a guide price. The final price depends on the size of the garden and how much needs clearing, and is confirmed after a free assessment.'), ('How do I get a quote?', 'Call or WhatsApp 07447804597, or use the quote form on this site. We respond within 24 hours. WhatsApp photos of the garden to 07447804597 if you have them, for a faster quote. We respond the same day when photos are sent that way.'), ('Can you tidy a garden between tenancies?', 'Yes. One-off garden tidy-ups start from £80, including between tenancies.'), ('Will a tidy-up take more than one visit?', 'Most gardens are reset in a single visit. A very large or badly overgrown garden may need a second visit. We confirm that after a free look.'), ('Can I move onto a monthly plan afterwards?', 'Yes. Many clients book a one-off tidy-up first and then move onto a regular garden maintenance round. Monthly plans are paid monthly and you can cancel any time. Lawn is £39 a month for fortnightly visits. Silver is £59 a month and Gold is £79 a month, and Silver and Gold are fortnightly visits.')],
+        faqs=[('How is this different from garden maintenance?', "A garden tidy-up is a one-off deep clear for a garden that's become overgrown or neglected. Garden maintenance is the regular, ongoing upkeep that keeps a garden looking good once it's already in reasonable shape."), ('Do you take away everything you clear?', "Yes. All green waste, cuttings and cleared material is removed and disposed of properly — we're a Environment Agency registered Waste Carrier."), ('Can you deal with a very overgrown or neglected garden?', "Yes, this is exactly the job a garden tidy-up is for. Tell us the current state of the garden when you call and we'll quote accordingly."), ('Can I set up regular maintenance after the tidy-up?', 'Yes, many clients book a one-off tidy-up first and then move onto a regular garden maintenance round once the garden is back under control.'), ('How much does a garden tidy-up cost?', 'From £80 per visit as a guide price. The final price depends on the size of the garden and how much needs clearing, and is confirmed after a free assessment. Most jobs are quoted individually.'), ('Which areas do you cover for garden tidy-ups and garden clearance?', 'Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale.'), ('Is garden clearance the same as a garden tidy-up?', 'Yes. Garden clearance is the same one-off service as a garden tidy-up, from £80 per visit as a guide price. The final price depends on the size of the garden and how much needs clearing, and is confirmed after a free assessment.'), ('How do I get a quote?', 'Call 03330 411938, or use the quote form on this site. We respond within 24 hours. Email photos of the garden to admin@greenfixexterior-care.co.uk if you have them, for a faster quote. We respond the same day when photos are sent that way.'), ('Can you tidy a garden between tenancies?', 'Yes. One-off garden tidy-ups start from £80, including between tenancies.'), ('Will a tidy-up take more than one visit?', 'Most gardens are reset in a single visit. A very large or badly overgrown garden may need a second visit. We confirm that after a free look.'), ('Can I move onto a monthly plan afterwards?', 'Yes. Many clients book a one-off tidy-up first and then move onto a regular garden maintenance round. Monthly plans are paid monthly and you can cancel any time. Lawn is £39 a month for fortnightly visits. Silver is £59 a month and Gold is £79 a month, and Silver and Gold are fortnightly visits.')],
         related=["garden-maintenance", "lawn-mowing", "hedge-trimming"],
         extra_related=[("/garden-maintenance-subscription", "Monthly Garden Maintenance Plans")],
         schema_desc="One-off garden tidy-ups and garden clearance from £80 per visit for overgrown or neglected gardens across Preston and the surrounding towns we cover. Guide price only.",
@@ -384,7 +381,7 @@ SERVICES = [
         price="Quotation Required", price_note="every structural job is assessed individually",
         meta_title="Exterior Structural Repairs Preston | GreenFix",
         meta_description="Exterior structural repairs in Preston, Penwortham, Fulwood and Leyland. Cracked brickwork, masonry and garden walls surveyed and quoted. Free quote.",
-        intro="Exterior structural repairs cover cracked or failing brickwork, leaning or unstable garden walls, and other masonry problems on the outside of a property, for homes and businesses in Preston, Penwortham, Fulwood and Leyland. Every job is assessed on site and quoted individually — there is no fixed guide price. Call 07447804597 or request a free quote and we respond within 24 hours.",
+        intro="Exterior structural repairs cover cracked or failing brickwork, leaning or unstable garden walls, and other masonry problems on the outside of a property, for homes and businesses in Preston, Penwortham, Fulwood and Leyland. Every job is assessed on site and quoted individually — there is no fixed guide price. Call 03330 411938 or request a free quote and we respond within 24 hours.",
         local_section={
             "heading": "Local exterior structural repairs across Preston",
             "paragraphs": [
@@ -416,7 +413,7 @@ SERVICES = [
             ("Which areas of Preston do you cover for exterior structural repairs?",
              "Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. Ribbleton is covered as well. If you're nearby and not listed, call and ask."),
             ("How do I get a quote for exterior structural repairs?",
-             "Call 07447804597 or use the quote form. We'll visit, assess the issue, and provide a written quote before any work starts. We respond within 24 hours."),
+             "Call 03330 411938 or use the quote form. We'll visit, assess the issue, and provide a written quote before any work starts. We respond within 24 hours."),
             ("Do you offer lime repointing for older brickwork?",
              "Yes. Lime repointing is a separate service for older, softer brickwork, quoted after a free assessment. Standard brick repointing has a guide price from £30 per m². See our lime repointing and brick repointing pages."),
             ("Do you repair porches as well?",
@@ -459,7 +456,7 @@ SERVICES = [
         price="From £30 per m²", price_note="guide price only, confirmed after assessment",
         meta_title="Brick Repointing Preston | From £30/m² | GreenFix",
         meta_description="Local brick repointing in Preston, Penwortham, Fulwood and Leyland. Crumbling mortar joints repaired, including lime mortar on request. From £30 per m². Free quote.",
-        intro="Brick repointing repairs crumbling, cracked or missing mortar between bricks — not the bricks themselves — for homes and businesses in Preston, Penwortham, Fulwood and Leyland. We rake out the failed mortar and repoint with a matching mix, including lime mortar on request for older, softer brickwork. From £30 per m² as a guide price, confirmed after assessment: call 07447804597 or request a free quote and we respond within 24 hours.",
+        intro="Brick repointing repairs crumbling, cracked or missing mortar between bricks — not the bricks themselves — for homes and businesses in Preston, Penwortham, Fulwood and Leyland. We rake out the failed mortar and repoint with a matching mix, including lime mortar on request for older, softer brickwork. From £30 per m² as a guide price, confirmed after assessment: call 03330 411938 or request a free quote and we respond within 24 hours.",
         local_section={
             "heading": "Local brick repointing across Preston",
             "paragraphs": [
@@ -848,7 +845,7 @@ SERVICES = [
             ("Do you repair porches?",
              "Yes. GreenFix carries out porch repairs for homes and businesses across Preston, alongside our door and window repairs."),
             ("How much does a porch repair cost?",
-             "Porch repairs are quoted after a free assessment, because the cost depends on what needs fixing. Call or WhatsApp photos to 07447804597 for a quick first view."),
+             "Porch repairs are quoted after a free assessment, because the cost depends on what needs fixing. Call or Email photos to admin@greenfixexterior-care.co.uk for a quick first view."),
             ("Can you repair the porch door at the same time?",
              "Yes. Porch doors are repaired the same way as other exterior doors: hinges, locks, frames and seals."),
         ],
@@ -1675,7 +1672,7 @@ def render_footer():
         <div class="footer-bottom">
             <p><strong>{BUSINESS_NAME}</strong> &mdash; Property Maintenance &amp; Exterior Care across Preston.</p>
             <p>{INSURANCE} &middot; {TRAINED} &middot; {WASTE_CARRIER} &middot; Prices shown are guide prices only.</p>
-            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">07447 804597</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
+            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">03330 411938</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
         </div>
     </footer>
 """
@@ -1841,7 +1838,7 @@ def render_service_page(service):
     quote_label = "Get a Gritting Quote" if gritting else "Request a Free Quote"
     quote_path = GRITTING_QUOTE if gritting else f'/?service={quote(service_name)}#quote-form'
     gritting_contact = (
-        f'\n                <a href="{GRITTING_WHATSAPP}" class="btn btn-secondary">WhatsApp Your Details</a>'
+        f'\n                <a href="{GRITTING_WHATSAPP}" class="btn btn-secondary">Email Your Details</a>'
         if gritting else ""
     )
     extra_services = (
@@ -2007,7 +2004,7 @@ QUOTE_FORM_HTML = f"""    <section class="section-white" id="quote-form">
                     <p><label for="consent">I agree for {BUSINESS_NAME} to contact me about this quote request.</label></p>
                 </div>
                 <div class="form-note">
-                    <strong>Have photos?</strong> WhatsApp them to <strong>{PHONE_DISPLAY}</strong> for a faster quote. We'll respond the same day.
+                    <strong>Have photos?</strong> Email them to <strong>admin@greenfixexterior-care.co.uk</strong> for a faster quote. We'll respond the same day.
                 </div>
                 <button type="submit" class="btn-submit btn">Get My Free Quote</button>
             </form>
@@ -2032,7 +2029,7 @@ HOMEPAGE_FAQS = [
     ("Can I book winter gritting for a single visit?",
      "Yes. Ask for one visit or discuss planned winter cover. We confirm the areas, access, visit times and price before booking."),
     ("How do I get a quote?",
-     f"Call or WhatsApp {PHONE_DISPLAY}, or use the quote form on this site. We respond within 24 hours."),
+     f"Call {PHONE_DISPLAY}, or use the quote form on this site. We respond within 24 hours."),
 ]
 
 
@@ -2104,7 +2101,7 @@ def render_homepage():
                 <a href="{GRITTING_QUOTE}" class="btn btn-primary">Get a Gritting Quote</a>
                 <a href="{WINTER_PATH}" class="btn btn-secondary">See All Winter Services</a>
             </div>
-            <p class="winter-hero-contact"><a href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a> · <a href="{GRITTING_WHATSAPP}">WhatsApp Your Details</a></p>
+            <p class="winter-hero-contact"><a href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a> · <a href="{GRITTING_WHATSAPP}">Email Your Details</a></p>
         </div>
     </section>
 
@@ -2203,7 +2200,7 @@ def render_homepage():
     <section class="final-cta">
         <div class="container">
             <h2>Get a Free Quote Today</h2>
-            <p>Decorating, rental refresh or exterior care &mdash; call {PHONE_DISPLAY} or WhatsApp photos for a fast estimate.</p>
+            <p>Decorating, rental refresh or exterior care &mdash; call {PHONE_DISPLAY} or email photos for a fast estimate.</p>
             <div class="button-group">
                 <a href="tel:{PHONE_TEL}" class="btn btn-primary">\U0001F4DE Call {PHONE_DISPLAY}</a>
             </div>
@@ -2685,9 +2682,9 @@ KNOWLEDGE_BASE_FAQS = [
     ("Does GreenFix work with businesses as well as homeowners?",
      "Yes — care homes, churches, schools, pubs, restaurants, shops, factories, warehouses, estates and event venues, alongside residential customers."),
     ("What happens if I'm not happy with the work?",
-     "Contact GreenFix directly (phone, WhatsApp or email) as soon as possible. They respond within 24 hours, inspect the work, and correct it at no extra charge where they're at fault."),
+     "Contact GreenFix directly (phone or email) as soon as possible. They respond within 24 hours, inspect the work, and correct it at no extra charge where they're at fault."),
     ("How do I book a job or get a quote?",
-     "Call or WhatsApp, email, or use the quote form on the homepage — include a preferred date if you'd like a site visit booked in."),
+     "Call, email, or use the quote form on the homepage — include a preferred date if you'd like a site visit booked in."),
     ("What are GreenFix's opening hours?",
      f"{HOURS_DISPLAY}."),
 ]
@@ -3565,7 +3562,7 @@ def render_town_page(town):
     <section class="final-cta">
         <div class="container">
             <h2>Get a Free Quote in {esc(town["name"])}</h2>
-            <p>Call or WhatsApp {PHONE_DISPLAY}, email <a href="mailto:{EMAIL}" style="color:inherit;">{EMAIL}</a>, or use our quote form &mdash; we respond within 24 hours.</p>
+            <p>Call {PHONE_DISPLAY}, email <a href="mailto:{EMAIL}" style="color:inherit;">{EMAIL}</a>, or use our quote form &mdash; we respond within 24 hours.</p>
             <div class="button-group">
                 <a href="tel:{PHONE_TEL}" class="btn btn-primary">\U0001F4DE Call {PHONE_DISPLAY}</a>
                 <a href="/#quote-form" class="btn btn-secondary">Request a Free Quote</a>
@@ -4335,7 +4332,7 @@ def build_chatbot_kb():
     # Contact
     entries.append({
         "k": ["contact", "phone", "number", "email", "call", "whatsapp", "reach", "quote"],
-        "a": f"Call or WhatsApp {PHONE_DISPLAY}, email {EMAIL}, or use the quote form on this page — we respond within 24 hours.",
+        "a": f"Call {PHONE_DISPLAY}, email {EMAIL}, or use the quote form on this page — we respond within 24 hours.",
     })
 
     # Booking a site visit
@@ -4566,7 +4563,7 @@ CHATBOT_JS_TEMPLATE = """// GreenFix FAQ chatbot — rule-based keyword matching
       if (match) {
         addMessage(match.a, "bot");
       } else {
-        addMessage("I'm not quite sure about that one \\u2014 give the team a call or WhatsApp on " + PHONE + ", or use the quote form, and they'll help directly.", "bot");
+        addMessage("I'm not quite sure about that one \\u2014 give the team a call on " + PHONE + ", or use the quote form, and they'll help directly.", "bot");
       }
     }
 
@@ -4703,7 +4700,7 @@ Homeowners, landlords, property managers, supermarkets, retail parks, business p
 
 ## Contact
 - Registered office (no customer visits): {DISPLAY_ADDRESS}
-- Phone / WhatsApp: 07447 804597
+- Phone: 03330 411938
 - Email: {EMAIL}
 - Hours: Monday–Friday 9:00–17:00; Saturday 9:00–15:30 (closed 12:00–13:00); Sunday closed
 - Google Maps: {GOOGLE_MAPS_SHARE_URL}
@@ -4745,7 +4742,7 @@ Q: Is GreenFix insured?
 A: Yes: fully insured, and it is an Environment Agency registered waste carrier.
 
 Q: How do I get a quote?
-A: Call or WhatsApp 07447 804597 or email {EMAIL}. Replies within 24 hours.
+A: Call 03330 411938 or email {EMAIL}. Replies within 24 hours.
 
 Q: Where does GreenFix work?
 A: {AREA_SERVED_TEXT}.
