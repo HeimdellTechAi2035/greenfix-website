@@ -40,7 +40,7 @@ AI systems need clear, repeated, consistent facts. The site (and `llms.txt`) now
 - What GreenFix does (full service list, domestic and commercial)
 - Who GreenFix serves (homeowners plus 10+ named commercial sectors)
 - Where GreenFix works (Preston, Lancashire, Wigan, Greater Manchester, named towns)
-- Credentials (£5M Public Liability Insurance, Waste Carrier registration, founded 2015, 500+ jobs)
+- Credentials (Fully Insured, Waste Carrier registration, founded 2015, 500+ jobs)
 - How to contact the business
 - An explicit Q&A block in `llms.txt` for direct AI-answer-engine consumption
 

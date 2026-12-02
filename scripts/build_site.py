@@ -51,7 +51,7 @@ AREA_SERVED_TEXT = (
     "Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale"
 )
 FOUNDED = "2026"
-INSURANCE = "£5M Public Liability Insurance"
+INSURANCE = "Fully Insured"
 WASTE_CARRIER = "Environment Agency registered Waste Carrier"
 TRAINED = "Fully trained, experienced team"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61589641812157"
@@ -209,7 +209,7 @@ SERVICES = [
             "points": [
                 "Regular fortnightly or monthly rounds, or a single visit",
                 "Guide price from £40 per visit, fixed quote before we start",
-                "£5M public liability insurance",
+                "Fully insured",
                 "Environment Agency registered waste carrier",
             ],
         },
@@ -235,7 +235,7 @@ SERVICES = [
             ("Do you do one-off garden clearances as well as regular maintenance?",
              "Yes. For an overgrown garden we do a one-off tidy-up first, then you can move onto a regular round if you want."),
             ("Are you insured?",
-             "Yes, we carry £5M public liability insurance and we're an Environment Agency registered waste carrier."),
+             "Yes, we are fully insured and we're an Environment Agency registered waste carrier."),
         ],
         related=["lawn-mowing", "hedge-trimming", "weed-control", "garden-tidy-ups", "grounds-maintenance"],
         schema_desc="Regular and one-off garden maintenance for homeowners across Preston, including mowing, edging, weeding and seasonal upkeep.",
@@ -394,7 +394,7 @@ SERVICES = [
             "points": [
                 "Free site assessment and a written quote before work starts",
                 "Brickwork, masonry and garden wall repairs, quoted individually",
-                "£5M public liability insurance",
+                "Fully insured",
                 "Environment Agency registered waste carrier",
             ],
         },
@@ -469,7 +469,7 @@ SERVICES = [
             "points": [
                 "Mortar joints repaired to restore weatherproofing",
                 "Guide price from £30 per m², confirmed after assessment",
-                "£5M public liability insurance",
+                "Fully insured",
                 "Environment Agency registered waste carrier",
             ],
         },
@@ -495,7 +495,7 @@ SERVICES = [
             ("How much does brick repointing cost in Preston?",
              "From £30 per m² as a guide price, confirmed after assessment. The final figure depends on the area of wall and how accessible it is."),
             ("Are you insured?",
-             "Yes, we carry £5M public liability insurance and we're an Environment Agency registered waste carrier."),
+             "Yes, we are fully insured and we're an Environment Agency registered waste carrier."),
         ],
         related=["lime-repointing", "brick-repairs", "garden-wall-repairs", "exterior-structural-repairs"],
         schema_desc="Brick repointing to repair eroded or crumbling mortar joints, priced per square metre, across Preston, Penwortham, Fulwood and Leyland.",
@@ -603,12 +603,12 @@ SERVICES = [
                 "Hinge, latch and alignment repairs, usually without replacing the whole gate",
                 "Manual garden and driveway gates only: automatic and electric gate motors are not covered",
                 "Guide price from £65, confirmed after assessment",
-                "£5M public liability insurance",
+                "Fully insured",
                 "Environment Agency registered waste carrier",
             ],
         },
         cards=[('Hinges and Latches', 'Worn, rusted or broken hinges and latches replaced. Hinges and latches from £65, confirmed after assessment. The quote is free.'), ('Sagging Gate Repair', 'Sagging, sticking or dropped gates adjusted and re-hung so they swing freely and close properly.'), ('Timber and Metal Gates', 'Manual garden and driveway gates in timber and metal, repaired to suit the material.'), ('No Electric Gate Motors', 'Automatic and electric gate motors are not covered. The work is the gate, the hinges and the latches.')],
-        faqs=[('Why is my gate sagging or dragging on the ground?', 'This is usually a hinge or post problem rather than the gate itself — worn hinges or a settling post let the gate drop out of alignment over time.'), ('Can you repair the gate instead of replacing it?', 'In most cases, yes — hinge, latch and alignment problems can usually be fixed without replacing the whole gate.'), ('Do you repair metal gates as well as timber?', 'Yes. We repair timber and metal manual garden and driveway gates. We do not repair automatic or electric gate motors.'), ('Do you repair automatic or electric gate motors?', 'No. This service is for manual garden and driveway gates: sagging, sticking and dropped gates, and broken hinges and latches on timber and metal. We do not repair automatic or electric gate motors.'), ('How much does a gate repair cost?', 'From £65 as a guide price, depending on what needs fixing — a hinge adjustment is a smaller job than replacing a full gate frame.'), ('Which areas of Preston do you cover for gate repairs?', "Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. Ribbleton is covered as well. If you're nearby and not listed, call and ask."), ('How much does a gate repair cost in Preston?', 'From £65 as a guide price, confirmed after assessment. The price depends on what needs fixing — a hinge adjustment is a smaller job than replacing a full gate frame.'), ("Can you fix a gate that won't close or latch?", "Yes. A gate that sticks, sags, or won't latch properly is usually a hinge, alignment or frame problem. In most cases that can be fixed without replacing the whole gate."), ('Are you insured?', "Yes, we carry £5M public liability insurance and we're an Environment Agency registered waste carrier.")],
+        faqs=[('Why is my gate sagging or dragging on the ground?', 'This is usually a hinge or post problem rather than the gate itself — worn hinges or a settling post let the gate drop out of alignment over time.'), ('Can you repair the gate instead of replacing it?', 'In most cases, yes — hinge, latch and alignment problems can usually be fixed without replacing the whole gate.'), ('Do you repair metal gates as well as timber?', 'Yes. We repair timber and metal manual garden and driveway gates. We do not repair automatic or electric gate motors.'), ('Do you repair automatic or electric gate motors?', 'No. This service is for manual garden and driveway gates: sagging, sticking and dropped gates, and broken hinges and latches on timber and metal. We do not repair automatic or electric gate motors.'), ('How much does a gate repair cost?', 'From £65 as a guide price, depending on what needs fixing — a hinge adjustment is a smaller job than replacing a full gate frame.'), ('Which areas of Preston do you cover for gate repairs?', "Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. Ribbleton is covered as well. If you're nearby and not listed, call and ask."), ('How much does a gate repair cost in Preston?', 'From £65 as a guide price, confirmed after assessment. The price depends on what needs fixing — a hinge adjustment is a smaller job than replacing a full gate frame.'), ("Can you fix a gate that won't close or latch?", "Yes. A gate that sticks, sags, or won't latch properly is usually a hinge, alignment or frame problem. In most cases that can be fixed without replacing the whole gate."), ('Are you insured?', "Yes, we are fully insured and we're an Environment Agency registered waste carrier.")],
         related=["fence-repairs", "door-repairs", "repairs-and-maintenance"],
         schema_desc="Manual garden and driveway gate repairs in Preston for sagging, sticking and dropped timber and metal gates, hinges and latches. Does not cover automatic or electric gate motors.",
     ),
@@ -873,7 +873,7 @@ SERVICES = [
                 "Lime mortar for older and softer brickwork",
                 "Free assessment, then a written quote",
                 "No fixed lime price until the wall has been seen",
-                "£5M public liability insurance",
+                "Fully insured",
             ],
         },
         cards=[
@@ -3155,7 +3155,7 @@ TOWN_PAGES = [
         extra_heading="Why local homeowners use GreenFix",
         extra=[
             "One contractor for both the garden and the repairs.",
-            "£5M public liability insurance, and we're a registered waste carrier, so garden waste is disposed of properly.",
+            "Fully insured, and we're a registered waste carrier, so garden waste is disposed of properly.",
             "Monday to Saturday, with replies within 24 hours.",
         ],
         faqs=[
@@ -4742,7 +4742,7 @@ Q: Is GreenFix a gardening company or a builder?
 A: Both: regular grounds and garden care, plus one-off exterior repairs.
 
 Q: Is GreenFix insured?
-A: Yes: £5M public liability insurance, and it is an Environment Agency registered waste carrier.
+A: Yes: fully insured, and it is an Environment Agency registered waste carrier.
 
 Q: How do I get a quote?
 A: Call or WhatsApp 07447 804597 or email {EMAIL}. Replies within 24 hours.
