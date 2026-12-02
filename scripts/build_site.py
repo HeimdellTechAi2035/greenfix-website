@@ -167,7 +167,7 @@ SERVICES = [
         h1="Grounds Maintenance in Preston",
         tagline="Regular contract grounds care for larger plots, estates and business premises",
         price="From £40", price_note="per visit, guide price only",
-        meta_title="Grounds Maintenance Preston | From £40 | GreenFix",
+        meta_title="Grounds Maintenance Preston | Commercial &amp; Residential | GreenFix",
         meta_description="Grounds maintenance in Preston for estates, business premises and larger plots. Scheduled visits, one point of contact. From £40.",
         intro="GreenFix provides scheduled grounds maintenance for larger residential plots, managed estates, and business premises across Preston. Where garden maintenance covers a single household garden, grounds maintenance is built for bigger areas and ongoing contracts: communal grounds, verges, car park borders, and multi-visit schedules where one point of contact and consistent standards matter more than a one-off visit.",
         cards=[
@@ -194,7 +194,7 @@ SERVICES = [
         h1="Garden Maintenance in Preston",
         tagline="Regular, reliable garden care for your home",
         price="From £40", price_note="per visit, guide price only",
-        meta_title="Garden Maintenance Preston | From £40 | GreenFix",
+        meta_title="Garden Maintenance &amp; Garden Services in Preston | From £40 | GreenFix",
         meta_description="Local garden maintenance in Preston, Penwortham, Fulwood and Leyland. Mowing, edging, weeding, hedges and green waste removed. Regular or one-off visits from £40. Free quote.",
         intro="GreenFix keeps residential gardens tidy, healthy and under control across Preston. That covers the everyday jobs that keep a garden looking cared-for between the bigger seasonal work: mowing and edging, weeding beds and borders, light pruning, and general upkeep. Book a one-off visit or set up a regular round — whichever suits how you use your garden.",
         local_section={
@@ -242,7 +242,7 @@ SERVICES = [
         h1="Lawn Mowing and Grass Cutting in Preston",
         tagline="Grass cutting and lawn mowing, with edging included",
         price="From £20", price_note="per cut, guide price only",
-        meta_title="Lawn Mowing & Grass Cutting Preston | From £20 | GreenFix",
+        meta_title="Lawn Care, Mowing & Grass Cutting Preston | From £20 | GreenFix",
         meta_description="Lawn mowing and grass cutting in Preston. Regular cuts or a one-off, with edging included. From £20 per cut.",
         intro="Grass cutting and lawn mowing are the same GreenFix service across Preston: from a single overdue cut to a regular weekly or fortnightly round through the growing season. Every cut includes edging so borders and paths stay crisp, and we adjust blade height and frequency as the season changes — shorter, more frequent cuts in peak growth, longer intervals when growth slows.",
         cards=[
@@ -271,7 +271,7 @@ SERVICES = [
         h1="Hedge Trimming in Preston",
         tagline="Neat, healthy hedges cut to shape",
         price="From £40", price_note="per visit, guide price only",
-        meta_title="Hedge Trimming Preston | From £40 | GreenFix",
+        meta_title="Hedge Trimming &amp; Pruning Preston | From £40 | GreenFix",
         meta_description="Professional hedge trimming in Preston. Shaping, height reduction and waste removal, one-off or seasonal. From £40.",
         intro="Hedge trimming in Preston is a cut to a clean line, with the cuttings taken away. GreenFix trims and shapes hedges from a routine seasonal cut to bringing an overgrown or misshapen hedge back under control. We reduce height and width where you want that. A straightforward trim starts from £40 as a guide price. The final figure depends on the length, the height and access, and is confirmed after a free look.",
         cards=[
@@ -1064,8 +1064,8 @@ SERVICES.extend([
     dict(slug="services/painting-decorating", cluster="repairs",
          h1="Painting & Decorating in Preston", tagline="Interior and exterior decorating for homes, rentals and businesses",
          price="Free Quote", price_note="Scope, preparation and materials agreed before work starts",
-         meta_title="Painting & Decorating Preston | GreenFix",
-         meta_description="Interior and exterior painting, decorating and rental property refreshes in Preston, Penwortham, Fulwood and Leyland. Request a GreenFix quote.",
+         meta_title="Painters and Decorators in Preston, Penwortham & Leyland | GreenFix",
+         meta_description="Interior and exterior painters and decorators for homes, landlords and businesses across Preston and Lancashire. Request a free quote.",
          intro="Freshen up a home, prepare a rental between tenancies or improve a business premises. GreenFix provides painting and decorating across Preston, Penwortham, Fulwood and Leyland, with the preparation, finish, access arrangements and materials agreed in your written quote.",
          cards=[("Interior Decorating", "Walls, ceilings and woodwork, from a single room to a wider property refresh. Tell us about the condition of the surfaces and the finish you want."),
                 ("Exterior Painting", "Suitable exterior walls, doors, gates and timberwork. We assess surface condition, weather and access before agreeing the work."),
@@ -2073,12 +2073,12 @@ def render_homepage():
     schema = "\n".join([
         f'    <script type="application/ld+json">\n{local_business_schema()}\n    </script>',
         f'    <script type="application/ld+json">\n{faq_schema(HOMEPAGE_FAQS)}\n    </script>',
-        f'    <script type="application/ld+json">\n{winter_webpage_schema("/", "Garden Maintenance, Repairs and Gritting in Preston")}\n    </script>',
+        f'    <script type="application/ld+json">\n{winter_webpage_schema("/", "Garden Maintenance, Grounds Care, Painting and Repairs in Preston")}\n    </script>',
     ])
 
     head = render_head(
-        title="Garden Maintenance, Repairs & Gritting Preston | GreenFix",
-        description="Garden maintenance, exterior repairs and winter gritting across Preston and nearby towns. Tidy-ups from £80. Free quotes.",
+        title="Garden & Grounds Maintenance, Painting and Repairs Preston | GreenFix",
+        description="Garden services, grounds maintenance, painting and decorating, exterior repairs and winter gritting in Preston, Penwortham, Fulwood and Leyland. Free quotes.",
         canonical_path="/",
         og_image=f"{DOMAIN}{GRITTING_HERO}-1280.webp",
         extra_schema=schema,
@@ -2093,7 +2093,7 @@ def render_homepage():
                  sizes="(max-width: 880px) calc(100vw - 2.5rem), 820px"
                  alt="A worker pushing a wheeled salt spreader across a residential driveway"
                  width="1280" height="640" fetchpriority="high">
-            <h1>Garden Maintenance, Repairs and Gritting in Preston</h1>
+            <h1>Garden Maintenance, Grounds Care, Painting and Repairs in Preston</h1>
             <h2>Winter Gritting for Driveways, Paths, Steps and Entrances</h2>
             <p class="hero-desc">GreenFix provides garden maintenance, exterior repairs and domestic gritting across Preston and the nearby towns listed below. Get a free quote for one-off gritting or planned winter visits for driveways, paths, steps and front entrances.</p>
             <p class="hero-desc"><a href="/garden-maintenance">Garden maintenance</a>, <a href="/garden-tidy-ups">garden tidy-ups</a>, <a href="/gate-repairs">garden gate repairs</a>, <a href="/brick-repointing">brick repointing</a> and <a href="/exterior-structural-repairs">exterior structural repairs</a>. Areas we cover: {town_area_links}.</p>
@@ -2829,7 +2829,7 @@ SECTOR_PAGES = [
         filename="commercial-maintenance.html",
         h1="Commercial Property Maintenance in Preston",
         tagline="Grounds care and exterior repairs for commercial premises",
-        meta_title="Commercial Property Maintenance & Repairs Preston | GreenFix",
+        meta_title="Commercial Property & Grounds Maintenance Preston | GreenFix",
         meta_description="Commercial property maintenance and repairs in Preston: grounds care, car parks, fencing, drainage and exterior fixes for offices, units and retail.",
         intro="GreenFix provides property maintenance for commercial premises across Preston, covering both grounds care (car park borders, communal grounds, general tidiness) and exterior repairs (fencing, paving, brickwork, drainage) that keep a business premises presentable and in good repair.",
         cards=[
