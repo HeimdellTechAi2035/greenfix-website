@@ -2543,7 +2543,7 @@ def render_about():
     <section class="section-white">
         <div class="container">
             <h2>Who We Are</h2>
-            <p class="lede">{BUSINESS_NAME} launched in {FOUNDED}, providing property maintenance and exterior care for homeowners, landlords, letting agents and businesses. Our work includes painting and decorating, rental refreshes, regular grounds and garden care and agreed exterior repairs. We're built on turning up when we say we will and doing the job properly, every time.</p>
+            <p class="lede">GreenFix Exterior Care looks after gardens, grounds, painting and repairs across Preston and nearby towns. We traded as a sole trader before the limited company was registered on 26 May 2026, and we bring 16 years' trade experience to every job. Our work includes painting and decorating, rental refreshes, regular grounds and garden care and agreed exterior repairs. We're built on turning up when we say we will and doing the job properly, every time.</p>
             <p class="lede" style="margin-top:1rem;"><strong>Registered office (no customer visits):</strong> {DISPLAY_ADDRESS}</p>
             <p class="lede" style="margin-top:0.35rem;"><strong>Hours:</strong> {HOURS_DISPLAY}</p>
         </div>
