@@ -2035,7 +2035,144 @@ HOMEPAGE_FAQS = [
 
 GARDEN_SUBSCRIPTION_HTML = '    <section class="services-section" style="background:#f0f7f3;padding:3rem 1.25rem;" aria-labelledby="subscription-heading">\n      <div class="container" style="max-width:960px;margin:0 auto;text-align:center;">\n        <h2 id="subscription-heading" style="color:var(--dark-green);font-size:1.6rem;margin-bottom:0.5rem;">Monthly Garden Maintenance Plans</h2>\n        <p style="color:#555;margin-bottom:2rem;font-size:1rem;">Set up once by Direct Debit - no contract lock-in, cancel any time.</p>\n        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-bottom:2rem;">\n          <div style="background:#fff;border:2px solid #d4e8d8;border-radius:1rem;padding:1.75rem 1.25rem;">\n            <p style="font-size:1.1rem;font-weight:700;color:var(--dark-green);margin-bottom:0.5rem;">Lawn Package</p>\n            <p style="font-size:2rem;font-weight:800;color:#1a1a1a;margin:0;">£39<span style="font-size:0.95rem;font-weight:400;color:#777;">/mo</span></p>\n            <p style="font-size:0.85rem;color:#555;margin:0.75rem 0;">Fortnightly visits: lawn mowing and edge tidy</p>\n          </div>\n          <div style="background:#fff;border:2px solid var(--dark-green);border-radius:1rem;padding:1.75rem 1.25rem;position:relative;">\n            <span style="position:absolute;top:-0.75rem;left:50%;transform:translateX(-50%);background:var(--dark-green);color:#fff;font-size:0.7rem;font-weight:700;padding:0.2rem 0.8rem;border-radius:999px;">MOST POPULAR</span>\n            <p style="font-size:1.1rem;font-weight:700;color:var(--dark-green);margin-bottom:0.5rem;">Silver Package</p>\n            <p style="font-size:2rem;font-weight:800;color:#1a1a1a;margin:0;">£59<span style="font-size:0.95rem;font-weight:400;color:#777;">/mo</span></p>\n            <p style="font-size:0.85rem;color:#555;margin:0.75rem 0;">Fortnightly visits. Lawns + hedge trimming included</p>\n          </div>\n          <div style="background:#fff;border:2px solid #d4e8d8;border-radius:1rem;padding:1.75rem 1.25rem;">\n            <p style="font-size:1.1rem;font-weight:700;color:var(--dark-green);margin-bottom:0.5rem;">Gold Package</p>\n            <p style="font-size:2rem;font-weight:800;color:#1a1a1a;margin:0;">£79<span style="font-size:0.95rem;font-weight:400;color:#777;">/mo</span></p>\n            <p style="font-size:0.85rem;color:#555;margin:0.75rem 0;">Fortnightly visits. Lawns + hedges + weeding</p>\n          </div>\n        </div>\n        <a href="/garden-maintenance-subscription" style="display:inline-block;padding:0.9rem 2.5rem;font-size:1rem;font-weight:700;background:var(--dark-green);color:#fff;border-radius:0.5rem;text-decoration:none;">Sign Up and Set Up Direct Debit</a>\n        <p style="font-size:0.8rem;color:#888;margin-top:0.75rem;">Powered by GoCardless - Cancel any time</p>\n      </div>\n    </section>'
 
+
+def render_google_reviews():
+    """Homepage section quoting the Google reviews file verbatim.
+
+    scripts/google-reviews.json is the only source. Names, star ratings,
+    relative times and review text are inserted unchanged, including
+    spelling, punctuation and line breaks. Owner replies are not published.
+    Review and AggregateRating schema are omitted: these are Google's
+    reviews, not first-party markup.
+    """
+    path = os.path.join(ROOT, "scripts", "google-reviews.json")
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    reviews = data["reviews"]
+    if not isinstance(reviews, list) or not reviews:
+        raise ValueError("Google reviews file has no reviews")
+    if len(reviews) != data["listing_review_count"]:
+        raise ValueError("listing_review_count does not match the number of reviews")
+    cards = []
+    for review in reviews:
+        extra = set(review) - {"name", "stars", "when", "text"}
+        if extra:
+            raise ValueError(
+                "Unexpected Google review fields (do not publish owner replies): "
+                + ", ".join(sorted(extra))
+            )
+        name = review["name"]
+        when = review["when"]
+        text = review["text"]
+        stars = review["stars"]
+        if not all(isinstance(value, str) for value in (name, when, text)):
+            raise ValueError("Google review name, time and text must be strings")
+        if isinstance(stars, bool) or not isinstance(stars, int) or not 1 <= stars <= 5:
+            raise ValueError(f"Google review star rating must be 1 to 5 for {name}")
+        cards.append(
+            '                <blockquote class="card google-review">\n'
+            '                    <p class="google-review-meta">'
+            f'<cite class="google-review-name">{esc(name)}</cite>'
+            f'<span class="google-review-stars" aria-hidden="true">{"★" * stars}</span>'
+            f'<span class="visually-hidden">{stars} out of 5 stars.</span>'
+            '<span class="google-review-source">Google review</span>'
+            f'<span class="google-review-when">{esc(when)}</span>'
+            '</p>\n'
+            f'                    <p class="google-review-text">{esc(text)}</p>\n'
+            '                </blockquote>'
+        )
+    rating = data["listing_rating"]
+    count = data["listing_review_count"]
+    url = data["reviews_url"]
+    if not isinstance(rating, str) or not isinstance(url, str) or not url.startswith("https://"):
+        raise ValueError("Google reviews rating or URL is missing")
+    html = (
+        '    <section class="section-grey google-reviews" id="google-reviews" aria-labelledby="google-reviews-heading">\n'
+        '        <div class="container">\n'
+        '            <h2 class="center" id="google-reviews-heading">What our customers say on Google</h2>\n'
+        f'            <p class="google-reviews-summary">{esc(rating)} from {count} Google reviews</p>\n'
+        f'            <p class="google-reviews-all"><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">See all reviews on Google</a></p>\n'
+        '            <div class="grid grid-2">\n'
+        + "\n".join(cards)
+        + "\n"
+        '            </div>\n'
+        '        </div>\n'
+        '    </section>\n'
+    )
+    _assert_google_reviews_verbatim(html, reviews, rating, count, url)
+    return html
+
+
+def _assert_google_reviews_verbatim(html, reviews, rating, count, url):
+    """Fail the build if a review is rewritten, trimmed or given schema."""
+    from html.parser import HTMLParser
+
+    class Parser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.texts = []
+            self.names = []
+            self.whens = []
+            self._mode = None
+            self._buf = []
+
+        def handle_starttag(self, tag, attrs):
+            classes = dict(attrs).get("class", "").split()
+            if tag == "p" and "google-review-text" in classes:
+                self._mode = "text"
+                self._buf = []
+            elif tag == "cite" and "google-review-name" in classes:
+                self._mode = "name"
+                self._buf = []
+            elif tag == "span" and "google-review-when" in classes:
+                self._mode = "when"
+                self._buf = []
+
+        def handle_endtag(self, tag):
+            if self._mode == "text" and tag == "p":
+                self.texts.append("".join(self._buf))
+                self._mode = None
+            elif self._mode == "name" and tag == "cite":
+                self.names.append("".join(self._buf))
+                self._mode = None
+            elif self._mode == "when" and tag == "span":
+                self.whens.append("".join(self._buf))
+                self._mode = None
+
+        def handle_data(self, data):
+            if self._mode:
+                self._buf.append(data)
+
+    forbidden_schema = (
+        "AggregateRating",
+        "itemtype=",
+        "itemscope",
+        "schema.org/Review",
+        '"@type": "Review"',
+        '"@type":"Review"',
+    )
+    if any(token in html for token in forbidden_schema):
+        raise ValueError("Google reviews section must not include review schema")
+    parser = Parser()
+    parser.feed(html)
+    parser.close()
+    if parser.texts != [review["text"] for review in reviews]:
+        raise ValueError("Generated review text does not match scripts/google-reviews.json")
+    if parser.names != [review["name"] for review in reviews]:
+        raise ValueError("Generated reviewer names do not match scripts/google-reviews.json")
+    if parser.whens != [review["when"] for review in reviews]:
+        raise ValueError("Generated review times do not match scripts/google-reviews.json")
+    summary = f"{rating} from {count} Google reviews"
+    if summary not in html:
+        raise ValueError("Google reviews summary line is missing")
+    if f'href="{esc(url)}"' not in html:
+        raise ValueError("Google reviews link does not match the file")
+
+
 def render_homepage():
+    # The published index.html has later copy this function does not
+    # reproduce. Regenerating the whole page would overwrite it. The Google
+    # reviews block below is inserted into the existing homepage as well.
     grounds = next(c for c in CLUSTERS if c["key"] == "grounds")
     repairs = next(c for c in CLUSTERS if c["key"] == "repairs")
 
@@ -2121,6 +2258,7 @@ def render_homepage():
         </div>
     </section>
 
+{render_google_reviews()}
     <section class="section-white" aria-labelledby="service-groups">
         <div class="container">
             <h2 class="center" id="service-groups">One contact for your property</h2>
