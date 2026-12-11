@@ -2471,13 +2471,81 @@ def build_about():
 # Gallery / recent work page
 # ---------------------------------------------------------------------------
 
-GALLERY_CATEGORIES = [
-    ("Garden Clearance & Tidy-Ups", "Overgrown gardens cleared and reset, ready for regular maintenance."),
-    ("Lawn Mowing & Restoration", "Neglected lawns brought back to a healthy, well-kept finish."),
-    ("Hedge & Shrub Trimming", "Overgrown hedges shaped and height-reduced."),
-    ("Fence & Gate Repairs", "Damaged panels, posts, hinges and latches repaired."),
-    ("Brick & Wall Repairs", "Repointing, brick repairs and garden wall rebuilding."),
+# Captions approved by Andrew, in photo order. Files under assets/gallery/
+# are resized copies of those photos (same framing, no crop). Photo 8 is
+# photo-08-plate-blurred, the copy with the van number plate blurred.
+GALLERY_INTRO = (
+    "Before-and-after photos of recent jobs by GreenFix across Preston and nearby areas."
+)
+
+# stem, width, height, title, detail (the approved words after the colon)
+GALLERY_PHOTOS = [
+    ("photo-01", 1280, 565,
+     "Garden clearance and new patio",
+     "an overgrown garden cleared, levelled and laid with new paving slabs."),
+    ("photo-02", 1280, 848,
+     "Lawn and garden tidy-up",
+     "an overgrown side garden cut back, with the lawn mowed and the shrubs trimmed."),
+    ("photo-03", 1280, 848,
+     "Side passage clearance",
+     "an overgrown side passage cleared of weeds, rubbish and waste, then slabbed."),
+    ("photo-04", 1280, 848,
+     "Lawn mowing",
+     "a back lawn left to grow long, mowed and tidied."),
+    ("photo-05", 1280, 1050,
+     "Driveway block paving",
+     "a gravel driveway lifted and replaced with a new block-paved driveway."),
+    ("photo-06", 1280, 849,
+     "Fallen tree removal",
+     "a fallen tree cut up and lifted out by crane."),
+    ("photo-07", 1280, 640,
+     "Patio re-flagging, moss removal and fence painting",
+     "the patio was re-flagged with new slabs, the moss cleared, the old washing machine drainage pipe under the window removed, and the fence painted."),
+    ("photo-08-plate-blurred", 1280, 640,
+     "Driveway weed control",
+     "weeds cleared from the joints and edges of a block-paved driveway."),
+    ("photo-09", 1280, 640,
+     "Garden tidy-up",
+     "long grass and weeds along the fence line cut back and cleared."),
+    ("photo-10", 1280, 853,
+     "Lawn restoration",
+     "a lawn left to grow into long grass, cut back and mowed."),
+    ("photo-11", 1280, 640,
+     "Front lawn mowing",
+     "an overgrown front lawn cut back and mowed."),
+    ("photo-12", 1280, 619,
+     "Garden clearance",
+     "an overgrown back garden cleared back to short grass."),
 ]
+
+# Matches section, container and card padding in assets/site.css.
+GALLERY_IMG_SIZES = (
+    "(max-width: 699px) calc(100vw - 7.5rem), "
+    "(max-width: 1240px) calc((100vw - 11.25rem) / 2), 530px"
+)
+
+
+def gallery_photo_html(index, stem, width, height, title, detail):
+    """One approved photo. The first sits near the top of the page; the rest
+    are below the fold on a phone, so they are lazy-loaded."""
+    sentence = detail[0].upper() + detail[1:]
+    alt = f"Before-and-after photo: {title}. {sentence}"
+    loading = "eager" if index == 0 else "lazy"
+    srcset = ", ".join(
+        f"/assets/gallery/{stem}-{w}.webp {w}w" for w in (480, 800, 1280)
+    )
+    return f"""<figure class="card job-photo">
+                    <img src="/assets/gallery/{stem}-1280.webp"
+                         srcset="{srcset}"
+                         sizes="{GALLERY_IMG_SIZES}"
+                         alt="{esc(alt)}"
+                         width="{width}" height="{height}"
+                         loading="{loading}" decoding="async">
+                    <figcaption>
+                        <h3>{esc(title)}</h3>
+                        <p>{esc(sentence)}</p>
+                    </figcaption>
+                </figure>"""
 
 
 def render_gallery():
@@ -2487,13 +2555,13 @@ def render_gallery():
     ])
     head = render_head(
         title="Recent Work | GreenFix Exterior Care Preston",
-        description="The range of grounds care and exterior repair work GreenFix carries out for homes and businesses across Preston.",
+        description=GALLERY_INTRO,
         canonical_path="/before-after",
         extra_schema=schema,
     )
     breadcrumb = render_breadcrumb_html([("Home", "/"), ("Recent Work", None)])
-    cards = "\n                ".join(
-        f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in GALLERY_CATEGORIES
+    photos = "\n                ".join(
+        gallery_photo_html(i, *photo) for i, photo in enumerate(GALLERY_PHOTOS)
     )
     body = f"""{breadcrumb}
     <section id="main-content" class="hero">
@@ -2505,14 +2573,15 @@ def render_gallery():
 
     <section class="section-white">
         <div class="container">
-            <p class="lede center">We're building up a photo library of completed jobs across both grounds care and repair work. In the meantime, here's the range of work we regularly carry out &mdash; call us and we're happy to share examples relevant to your job.</p>
+            <p class="lede center">{esc(GALLERY_INTRO)}</p>
         </div>
     </section>
 
-    <section class="section-grey">
+    <section class="section-grey" aria-labelledby="job-photos-heading">
         <div class="container">
-            <div class="grid grid-3">
-                {cards}
+            <h2 id="job-photos-heading" class="center">Before and after</h2>
+            <div class="grid grid-2">
+                {photos}
             </div>
         </div>
     </section>

@@ -344,6 +344,16 @@ p { color: var(--grey); }
 .section-grey .card { background: var(--white); }
 .card p { color: var(--grey); font-size: 0.95rem; }
 
+/* Recent-work photos. Only used on before-after.html. */
+.job-photo { min-width: 0; }
+.job-photo img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.9rem;
+  border-radius: 0.35rem;
+}
+.job-photo figcaption h3 { margin-bottom: 0.35rem; }
+
 .related-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .related-links a {
   display: inline-block;
