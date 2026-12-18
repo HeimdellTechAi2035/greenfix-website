@@ -47,6 +47,7 @@ jobs:
             --exclude 'package.json' \
             --exclude 'package-lock.json' \
             ./ _site/
+          python3 scripts/normalize_public_html.py _site
           touch _site/.nojekyll
 
           find _site -type f -name '*.html' \
