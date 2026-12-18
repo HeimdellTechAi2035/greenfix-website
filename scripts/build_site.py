@@ -1460,7 +1460,7 @@ def local_business_schema():
             "propertyID": "Companies House",
             "value": COMPANY_NUMBER,
         },
-        "sameAs": [FACEBOOK, LINKEDIN, TIKTOK, COMPANIES_HOUSE_URL],
+        "sameAs": [FACEBOOK, LINKEDIN, TIKTOK, COMPANIES_HOUSE_URL, GOOGLE_MAPS_SHARE_URL],
         "hasCredential": [{
             "@type": "EducationalOccupationalCredential",
             "name": "Environment Agency registered waste carrier",
@@ -1592,7 +1592,7 @@ def render_header():
             <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
                 {navigation_groups}
                 <a href="/pricing-guide">Pricing</a>
-                <a href="/blog">Blog</a>
+                <a href="/blog/">Blog</a>
                 <a href="/about-greenfix">About</a>
                 <a href="/before-after">Gallery</a>
                 <a href="/#quote-form">Get a Quote</a>
@@ -1653,7 +1653,7 @@ def render_footer():
                     <li><a href="/health-and-safety-policy">Health and Safety Policy</a></li>
                     <li><a href="/pricing-guide">Pricing Guide</a></li>
                     <li><a href="/knowledge-base">Knowledge Base</a></li>
-                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/blog/">Blog</a></li>
                     <li><a href="/before-after">Before &amp; After Gallery</a></li>
                     <li><a href="tel:{PHONE_TEL}">\U0001F4DE {PHONE_DISPLAY}</a></li>
                     <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -1672,7 +1672,7 @@ def render_footer():
         <div class="footer-bottom">
             <p><strong>{BUSINESS_NAME}</strong> &mdash; Property Maintenance &amp; Exterior Care across Preston.</p>
             <p>{INSURANCE} &middot; {TRAINED} &middot; {WASTE_CARRIER} &middot; Prices shown are guide prices only.</p>
-            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">03330 411938</a> &middot; Andrew direct: <a href="tel:+447447804597">07447 804597</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
+            <p>{LEGAL_NAME} &middot; Registered office: {DISPLAY_ADDRESS} &middot; <a href="tel:{PHONE_TEL}">03330 411938</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Registered in England &amp; Wales, company no. {COMPANY_NUMBER}</p>
         </div>
     </footer>
 """
@@ -2231,6 +2231,7 @@ def render_homepage():
                  alt="A worker pushing a wheeled salt spreader across a residential driveway"
                  width="1280" height="640" fetchpriority="high">
             <h1>Garden Maintenance, Grounds Care, Painting and Repairs in Preston</h1>
+            <p class="hero-desc">GreenFix Exterior Care is a Preston-based property maintenance contractor serving Preston and nearby Lancashire towns. Garden maintenance starts from £40, garden tidy-ups from £80, and monthly lawn care from £39. For a free quote, call <a href="tel:+443330411938">03330 411938</a>.</p>
             <h2>Winter Gritting for Driveways, Paths, Steps and Entrances</h2>
             <p class="hero-desc">GreenFix provides garden maintenance, exterior repairs and domestic gritting across Preston and the nearby towns listed below. Get a free quote for one-off gritting or planned winter visits for driveways, paths, steps and front entrances.</p>
             <p class="hero-desc"><a href="/garden-maintenance">Garden maintenance</a>, <a href="/garden-tidy-ups">garden tidy-ups</a>, <a href="/gate-repairs">garden gate repairs</a>, <a href="/brick-repointing">brick repointing</a> and <a href="/exterior-structural-repairs">exterior structural repairs</a>. Areas we cover: {town_area_links}.</p>
@@ -4059,7 +4060,7 @@ def render_blog_post(post):
 
     schema = "\n".join([
         f'    <script type="application/ld+json">\n{local_business_schema()}\n    </script>',
-        f'    <script type="application/ld+json">\n{breadcrumb_schema([("Home", "/"), ("Blog", "/blog"), (post["title"], None)])}\n    </script>',
+        f'    <script type="application/ld+json">\n{breadcrumb_schema([("Home", "/"), ("Blog", "/blog/"), (post["title"], None)])}\n    </script>',
         f'    <script type="application/ld+json">\n{json.dumps(article_schema, indent=2)}\n    </script>',
     ])
 
@@ -4070,7 +4071,7 @@ def render_blog_post(post):
         extra_schema=schema,
     )
 
-    breadcrumb = render_breadcrumb_html([("Home", "/"), ("Blog", "/blog"), (post["title"], None)])
+    breadcrumb = render_breadcrumb_html([("Home", "/"), ("Blog", "/blog/"), (post["title"], None)])
 
     body_html = "\n            ".join(f'<p>{esc(p)}</p>' for p in post["body"])
 
@@ -4129,7 +4130,7 @@ def render_blog_index():
     head = render_head(
         title="Blog | Garden & Property Repair Advice | GreenFix",
         description="Straight answers to common questions about garden maintenance, lawns, hedges, brickwork, fencing, paving, roofing, drainage and more.",
-        canonical_path="/blog",
+        canonical_path="/blog/",
         extra_schema=schema,
     )
     breadcrumb = render_breadcrumb_html([("Home", "/"), ("Blog", None)])
@@ -4218,7 +4219,7 @@ RETIRED_301_MAP = [
     ("/driveway-cleaning-preston", "/patio-repairs"),
     ("/patio-cleaning-preston", "/patio-repairs"),
     ("/pressure-washing", "/patio-repairs"),
-    ("/blog/can-pressure-washing-damage-patio-or-driveway", "/blog"),
+    ("/blog/can-pressure-washing-damage-patio-or-driveway", "/blog/"),
     ("/bin-store-cleaning-preston", "/repairs-and-maintenance"),
     ("/fence-repairs-preston", "/fence-repairs"),
     ("/gate-repairs-preston", "/gate-repairs"),
@@ -4323,7 +4324,7 @@ GITHUB_PAGES_REDIRECTS = [
     ("jet-washing-preston.html", "/patio-repairs", "Patio Repairs"),
     ("patio-cleaning-preston.html", "/patio-repairs", "Patio Repairs"),
     ("pressure-washing.html", "/patio-repairs", "Patio Repairs"),
-    ("blog/can-pressure-washing-damage-patio-or-driveway.html", "/blog", "the GreenFix blog"),
+    ("blog/can-pressure-washing-damage-patio-or-driveway.html", "/blog/", "the GreenFix blog"),
     ("window-cleaning-preston.html", "/window-cleaning", "Window Cleaning Preston"),
     ("estate-agent-services.html", "/residential-property-maintenance", "Estate Agent Services"),
     ("garden-clearance-penwortham.html", "/penwortham", "Garden Maintenance & Exterior Repairs Penwortham"),
@@ -4350,7 +4351,7 @@ def build_github_pages_redirects():
         write_page(filename, html)
 
 
-SITEMAP_SEO_PATHS = ['/', '/about-greenfix', '/before-after', '/blog', '/blog/best-time-of-year-to-trim-hedges', '/blog/fence-needs-repairing-or-replacing', '/blog/garden-completely-overgrown-where-to-start', '/blog/garden-wall-leaning-is-it-dangerous', '/blog/how-do-i-know-if-i-have-a-slipped-roof-tile', '/blog/how-much-does-brick-repointing-cost', '/blog/how-much-does-garden-maintenance-cost', '/blog/how-often-should-windows-be-cleaned', '/blog/how-often-should-you-cut-your-lawn', '/blog/how-to-fix-a-pothole-or-sunken-driveway', '/blog/what-causes-bricks-to-crack-or-spall', '/blog/whats-included-in-a-grounds-maintenance-contract', '/blog/why-do-patio-slabs-become-uneven-over-time', '/blog/why-does-my-door-stick-or-drag-on-the-floor', '/blog/why-does-my-garden-stay-waterlogged-after-rain', '/blog/why-is-my-drain-blocked-again-after-clearing-it', '/blog/why-is-my-patio-sinking-or-cracking', '/blog/why-wont-my-gate-close-properly', '/blog/why-wont-my-window-close-properly', '/brick-repairs', '/brick-repointing', '/care-home-grounds-maintenance-preston', '/church-grounds-maintenance-preston', '/commercial-maintenance', '/door-repairs', '/drain-repairs', '/drainage-repairs', '/drone-property-inspections', '/estate-grounds-maintenance-lancashire', '/event-venue-grounds-maintenance-preston', '/exterior-structural-repairs', '/external-window-cleaning', '/factory-warehouse-grounds-maintenance', '/fence-panel-replacement', '/fence-repairs', '/fulwood', '/garden-maintenance', '/garden-maintenance-subscription', '/garden-tidy-ups', '/garden-wall-repairs', '/gate-repairs', '/grounds-maintenance', '/health-and-safety-policy', '/hedge-trimming', '/internal-window-cleaning', '/knowledge-base', '/lawn-mowing', '/leyland', '/lime-repointing', '/patio-repairs', '/paving-repairs', '/penwortham', '/planned-preventative-maintenance', '/porch-repairs', '/pricing-guide', '/privacy', '/pub-restaurant-grounds-maintenance-preston', '/repairs-and-maintenance', '/residential-property-maintenance', '/roof-tile-repairs', '/salt-spreading', '/school-nursery-grounds-maintenance-preston', '/services/landlord-property-maintenance', '/services/painting-decorating', '/services/pat-testing', '/shop-retail-exterior-maintenance-preston', '/slab-relaying', '/storm-damage-repairs', '/terms', '/window-cleaning', '/window-door-resealing-preston', '/window-repairs', '/winter-property-maintenance-preston']
+SITEMAP_SEO_PATHS = ['/', '/about-greenfix', '/before-after', '/blog/', '/blog/best-time-of-year-to-trim-hedges', '/blog/fence-needs-repairing-or-replacing', '/blog/garden-completely-overgrown-where-to-start', '/blog/garden-wall-leaning-is-it-dangerous', '/blog/how-do-i-know-if-i-have-a-slipped-roof-tile', '/blog/how-much-does-brick-repointing-cost', '/blog/how-much-does-garden-maintenance-cost', '/blog/how-often-should-windows-be-cleaned', '/blog/how-often-should-you-cut-your-lawn', '/blog/how-to-fix-a-pothole-or-sunken-driveway', '/blog/what-causes-bricks-to-crack-or-spall', '/blog/whats-included-in-a-grounds-maintenance-contract', '/blog/why-do-patio-slabs-become-uneven-over-time', '/blog/why-does-my-door-stick-or-drag-on-the-floor', '/blog/why-does-my-garden-stay-waterlogged-after-rain', '/blog/why-is-my-drain-blocked-again-after-clearing-it', '/blog/why-is-my-patio-sinking-or-cracking', '/blog/why-wont-my-gate-close-properly', '/blog/why-wont-my-window-close-properly', '/brick-repairs', '/brick-repointing', '/care-home-grounds-maintenance-preston', '/church-grounds-maintenance-preston', '/commercial-maintenance', '/door-repairs', '/drain-repairs', '/drainage-repairs', '/drone-property-inspections', '/estate-grounds-maintenance-lancashire', '/event-venue-grounds-maintenance-preston', '/exterior-structural-repairs', '/external-window-cleaning', '/factory-warehouse-grounds-maintenance', '/fence-panel-replacement', '/fence-repairs', '/fulwood', '/garden-maintenance', '/garden-maintenance-subscription', '/garden-tidy-ups', '/garden-wall-repairs', '/gate-repairs', '/grounds-maintenance', '/health-and-safety-policy', '/hedge-trimming', '/internal-window-cleaning', '/knowledge-base', '/lawn-mowing', '/leyland', '/lime-repointing', '/patio-repairs', '/paving-repairs', '/penwortham', '/planned-preventative-maintenance', '/porch-repairs', '/pricing-guide', '/privacy', '/pub-restaurant-grounds-maintenance-preston', '/repairs-and-maintenance', '/residential-property-maintenance', '/roof-tile-repairs', '/salt-spreading', '/school-nursery-grounds-maintenance-preston', '/services/landlord-property-maintenance', '/services/painting-decorating', '/services/pat-testing', '/shop-retail-exterior-maintenance-preston', '/slab-relaying', '/storm-damage-repairs', '/terms', '/window-cleaning', '/window-door-resealing-preston', '/window-repairs', '/winter-property-maintenance-preston']
 
 def build_sitemap():
     urls = [("/", "1.0"), (WINTER_PATH, "0.8")]
@@ -4368,7 +4369,7 @@ def build_sitemap():
     urls.append(("/before-after", "0.6"))
     urls.append(("/pricing-guide", "0.8"))
     urls.append(("/knowledge-base", "0.7"))
-    urls.append(("/blog", "0.7"))
+    urls.append(("/blog/", "0.7"))
     for post in BLOG_POSTS:
         urls.append((f"/blog/{post['slug']}", "0.7"))
 
@@ -4936,7 +4937,7 @@ Homeowners, landlords, property managers, supermarkets, retail parks, business p
 {town_lines}
 - Commercial property maintenance: {DOMAIN}/commercial-maintenance
 - About & complaints procedure: {DOMAIN}/about-greenfix
-- Blog (question-led advice): {DOMAIN}/blog
+- Blog (question-led advice): {DOMAIN}/blog/
 
 ## Naming
 Preferred name: "GreenFix Exterior Care". Previously referred to as "GreenFix Property Care". Not affiliated with other businesses called Greenfix.
