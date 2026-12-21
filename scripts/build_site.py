@@ -32,7 +32,7 @@ DRAINAGE_SERVICE = "Blocked Drains & Drainage"
 RESEALING_SERVICE = "Window & Door Resealing"
 WINTER_QUOTE = f"/?service={quote(WINTER_SERVICE)}#quote-form"
 GRITTING_QUOTE = f"/?service={quote(GRITTING_SERVICE)}#quote-form"
-GRITTING_WHATSAPP = "mailto:admin@greenfixexterior-care.co.uk?subject=" + quote("Domestic gritting quote") + "&body=" + quote("Hi GreenFix, please can I get a domestic gritting quote? Home postcode: ")  # name kept; now an email link
+GRITTING_WHATSAPP = "mailto:admin@greenfixexterior-care.co.uk?subject=" + quote("Gritting quote") + "&body=" + quote("Hi GreenFix, please can I get a gritting quote? Site or home postcode: ")  # name kept; now an email link
 ADDRESS_LOCALITY = "Preston"
 ADDRESS_REGION = "Lancashire"
 # Towns confirmed by the owner: Penwortham, Fulwood and Leyland on 2 Oct 2026;
@@ -1115,37 +1115,39 @@ CLUSTERS[1]["slugs"] = ["services/painting-decorating", "services/landlord-prope
 SERVICES.extend([
     dict(
         slug="salt-spreading", cluster="grounds",
-        h1=f"{GRITTING_SERVICE} in Preston",
-        tagline="Domestic gritting for driveways, garden paths, steps and entrances",
+        h1="Commercial Gritting & Salt Spreading in Preston",
+        tagline="Car parks, business sites, communal areas and home driveways",
         price="Free Quote", price_note="one-off treatments or planned visits by agreement",
-        meta_title="Driveway & Path Gritting in Preston | GreenFix",
-        meta_description="Domestic driveway salting and path gritting in Preston. Get a free quote for one-off treatment or planned visits for paths, steps and entrances.",
-        intro="GreenFix Exterior Care provides domestic gritting and salt spreading across Preston. Tell us which areas at your home need treating, such as the driveway, the path to your front door or outdoor steps. We agree what to treat, how to get access, when to visit and the price before you book.",
+        meta_title="Commercial & Car Park Gritting Preston | GreenFix",
+        meta_description="Commercial gritting and salt spreading in Preston for car parks, business sites and homes. Snow, ice and winter access. Free quote.",
+        intro="GreenFix Exterior Care provides commercial and domestic gritting and salt spreading across Preston. We quote for car parks, business entrances, communal paths and home driveways, steps and ramps. Tell us the areas that need treating, how we can access them and whether you want one visit or planned winter cover. We agree the areas, timings and price before you book.",
         local_section={
-            "heading": "Home gritting across Preston",
+            "heading": "Gritting across Preston",
             "paragraphs": [
-                "Request a quote for homes in Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. We also take enquiries from Deepdale, Ribbleton, Riversway, Grimsargh and Broughton. Share your postcode so we can confirm coverage and availability.",
+                "Request a quote for sites and homes in Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale. Share your postcode so we can confirm coverage and availability.",
             ],
             "points": [
-                "Private residential driveways",
-                "Front paths and side access paths",
-                "External steps, ramps and entrances",
+                "Car parks, drop-off zones and business entrances",
+                "Communal paths, ramps and shared access",
+                "Private driveways, front paths, steps and entrances",
             ],
         },
         cards=[
-            ("Driveways", "Tell us the size and surface of your drive, and flag any steep or shaded sections."),
-            ("Paths & Side Access", "Tell us which walkways you use to reach your front door, side entrance or detached garage."),
-            ("Steps, Ramps & Entrances", "Point out outdoor steps, ramps or thresholds where frost and ice are a concern."),
+            ("Car Parks & Business Entrances", "Quote for customer and staff car parks, drop-off zones, entrances and pedestrian routes on the premises."),
+            ("Paths, Steps & Communal Access", "Tell us which walkways, steps, ramps and shared entrances need treating when frost or ice is a concern."),
+            ("Driveways & Home Entrances", "Ask about private driveways, front paths and outdoor steps. Flag steep or shaded sections."),
             ("One-Off or Planned Visits", "Ask about a single treatment or planned visits. We confirm availability and timings before you book."),
         ],
         faqs=[
             ("Can I book a one-off visit or planned winter gritting?", "Yes. We confirm availability, access, timings and areas to treat before you book a single visit or an agreed series of visits."),
-            ("How much does winter gritting in Preston cost?", "For domestic gritting, we quote based on the size and surface of the area, access and how often you need a visit. Send your postcode and approximate sizes or photos if you have them."),
-            ("Which areas at my home can you grit?", "We quote for private residential driveways, paths, steps, ramps and entrances. Tell us which areas you want covered and where ice tends to form."),
+            ("How much does winter gritting in Preston cost?", "We quote each car park, site or home based on the size and surface of the area, access and how often you need a visit. Send the postcode and approximate sizes or photos if you have them."),
+            ("Do you grit car parks and commercial sites in Preston?", "Yes. We quote for agreed car parks, business entrances, drop-off zones and pedestrian routes, as well as home driveways, paths and steps. Public highway gritting is managed separately by Lancashire County Council."),
+            ("Can you help with snow and ice on paths and car parks?", "Yes. We quote for salt spreading and gritting when frost, ice or snow is affecting car parks, paths, steps and entrances. Tell us the areas and whether you need one visit or planned cover."),
             ("How long does a treatment last?", "Rain, foot traffic and further freezing can change conditions. Keep an eye on the treated areas and contact GreenFix to agree any repeat visits."),
         ],
         related=["drain-repairs", "drainage-repairs", "storm-damage-repairs"],
-        schema_desc="Domestic winter gritting and salt spreading for private driveways, paths, steps, ramps and entrances in Preston, Penwortham, Fulwood and Leyland.",
+        extra_related=[("/commercial-maintenance", "Commercial Maintenance")],
+        schema_desc="Commercial and domestic winter gritting and salt spreading for car parks, business entrances, communal paths, driveways, steps and ramps in Preston, Penwortham, Fulwood, Leyland, Cottam, Ingol, Lea, Ashton-on-Ribble, Hutton, Longton and Walton-le-Dale.",
     ),
     dict(
         slug=RESEALING_PATH.lstrip("/"), cluster="repairs",
@@ -1482,7 +1484,7 @@ def service_schema(service):
     }
     if service["slug"] == "salt-spreading":
         data["@id"] = f"{data['url']}#service"
-        data["serviceType"] = "Domestic gritting and salt spreading"
+        data["serviceType"] = "Commercial and domestic gritting and salt spreading"
     if not service["price"].lower().startswith(("quotation", "free quote")):
         # Extract a leading numeric guide price for structured data.
         import re as _re
@@ -1846,7 +1848,7 @@ def render_service_page(service):
         if gritting else ""
     )
     quote_message = (
-        "Send your postcode, the areas you need gritted and whether you want one visit or planned cover."
+        "Send the site or home postcode, the areas you need gritted and whether you want one visit or planned cover."
         if gritting else f"Call {PHONE_DISPLAY} or fill in our quote form &mdash; we respond within 24 hours."
     )
 
@@ -1871,7 +1873,7 @@ def render_service_page(service):
 {render_trust_strip()}{render_local_section(service.get("local_section"))}{render_extra_sections(service.get("sections"))}
     <section class="section-grey">
         <div class="container">
-            <h2 class="center">{"Areas We Grit Around Your Home" if gritting else "Why Choose GreenFix"}</h2>
+            <h2 class="center">{"Sites and Areas We Grit" if gritting else "Why Choose GreenFix"}</h2>
             <div class="grid grid-2">
                 {cards_html}
             </div>
@@ -2025,7 +2027,7 @@ HOMEPAGE_FAQS = [
     ("Do you work with businesses as well as homeowners?",
      "Yes, alongside residential work we support care homes, churches, schools, pubs, restaurants, shops, factories, warehouses, estates and event venues."),
     ("Can I book gritting for my driveway in Preston?",
-     "Yes. GreenFix offers domestic gritting for private driveways, paths, steps, ramps and entrances. Send your postcode and which areas need treating so we can check availability."),
+     "Yes. GreenFix offers commercial and domestic gritting for car parks, business entrances, driveways, paths, steps, ramps and entrances. Send your postcode and which areas need treating so we can check availability."),
     ("Can I book winter gritting for a single visit?",
      "Yes. Ask for one visit or discuss planned winter cover. We confirm the areas, access, visit times and price before booking."),
     ("How do I get a quote?",
@@ -2231,8 +2233,8 @@ def render_homepage():
                  alt="A worker pushing a wheeled salt spreader across a residential driveway"
                  width="1280" height="640" fetchpriority="high">
             <h1>Garden Maintenance, Grounds Care, Painting and Repairs in Preston</h1>
-            <h2>Winter Gritting for Driveways, Paths, Steps and Entrances</h2>
-            <p class="hero-desc">GreenFix provides garden maintenance, exterior repairs and domestic gritting across Preston and the nearby towns listed below. Get a free quote for one-off gritting or planned winter visits for driveways, paths, steps and front entrances.</p>
+            <h2>Winter Gritting for Car Parks, Driveways, Paths and Entrances</h2>
+            <p class="hero-desc">GreenFix provides garden maintenance, exterior repairs and commercial and domestic gritting across Preston and the nearby towns listed below. Get a free quote for one-off gritting or planned winter visits for car parks, driveways, paths, steps and entrances.</p>
             <p class="hero-desc"><a href="/garden-maintenance">Garden maintenance</a>, <a href="/garden-tidy-ups">garden tidy-ups</a>, <a href="/gate-repairs">garden gate repairs</a>, <a href="/brick-repointing">brick repointing</a> and <a href="/exterior-structural-repairs">exterior structural repairs</a>. Areas we cover: {town_area_links}.</p>
             <div class="button-group">
                 <a href="{GRITTING_QUOTE}" class="btn btn-primary">Get a Gritting Quote</a>
@@ -2246,7 +2248,7 @@ def render_homepage():
         <div class="container">
             <h2 id="preston-winter-services">Preston Winter Services</h2>
             <div class="grid grid-3">
-                <div class="card"><h3><a href="/salt-spreading">Driveway &amp; Path Gritting</a></h3><p>Ask about one-off salting or planned winter visits for your driveway, paths and front steps.</p></div>
+                <div class="card"><h3><a href="/salt-spreading">Car Park &amp; Site Gritting</a></h3><p>Ask about one-off salting or planned winter visits for car parks, business entrances, driveways, paths and steps.</p></div>
                 <div class="card"><h3><a href="/drain-repairs">Blocked Drains</a> &amp; <a href="/drainage-repairs">Garden Drainage</a></h3><p>Outdoor gullies, downpipes, channel drains and pooling on gardens, yards and driveways.</p></div>
                 <div class="card"><h3><a href="{RESEALING_PATH}">Window &amp; Door Resealing</a></h3><p>Assessment of failed sealant, worn draught seals and rain getting in around exterior frames.</p></div>
             </div>
@@ -2355,7 +2357,7 @@ def build_homepage():
 
 WINTER_CARDS = [
     ("/salt-spreading", "Salt Spreading & Gritting",
-     "Domestic winter gritting for private driveways, front paths, steps, ramps and entrances. Ask about a one-off visit or planned cover."),
+     "Commercial and domestic winter gritting for car parks, entrances, paths, steps, ramps and driveways. Ask about a one-off visit or planned cover."),
     ("/drain-repairs", "Blocked Drains & Drain Repairs",
      "Clearing blocked outdoor drains, gullies and downpipes, and repairing suitable cracked or collapsed drain sections."),
     ("/drainage-repairs", "Waterlogged Gardens & Surface Drainage",
@@ -2375,14 +2377,14 @@ WINTER_CARDS = [
 ]
 
 WINTER_FAQS = [
-    ("Can GreenFix quote for several winter jobs at my home?",
-     "Yes. Send your postcode and a short list of the jobs. We can quote for gritting, drainage, resealing or exterior repairs."),
+    ("Can GreenFix quote for several winter jobs?",
+     "Yes. Send your postcode and a short list of the jobs. We can quote for gritting, drainage, resealing or exterior repairs at homes and managed sites."),
     ("Is a blocked drain the same as a waterlogged garden?",
      "A blocked drain is an issue with a specific pipe, gully or channel. A garden, driveway or yard that repeatedly holds water may need its wider surface drainage assessed."),
     ("Can you reseal a draughty window or external door?",
      "Yes, where a failed frame seal or worn weatherstrip is the cause. We check the frame, opening seals and route the water is taking before recommending work. Misting between panes usually indicates a problem with the glazing unit."),
-    ("Can you grit my driveway, front steps and garden path in Preston?",
-     "Yes. We quote for private driveways, paths, external steps and entrances at homes across Preston. Send your postcode and the areas you need treated."),
+    ("Can you grit a car park, business site or home driveway in Preston?",
+     "Yes. Commercial and domestic gritting is covered on the salt spreading and gritting page. We quote for car parks, entrances, paths, steps and driveways. Send the postcode and the areas you need treated."),
     ("What information do you need for a winter quote?",
      "Send your postcode, the areas that need attention and any access restrictions. For gritting, tell us whether you need one visit or planned cover. Photos help us assess drainage or resealing work."),
 ]
@@ -2439,10 +2441,9 @@ def winter_webpage_schema(path, title, description=None):
 
 
 def render_winter_page():
-    title = "Winter Home Maintenance in Preston"
+    title = "Winter Property Maintenance in Preston"
     description = (
-        "Preston winter home maintenance including domestic gritting, blocked drains, garden drainage, "
-        "window and door resealing, and storm repairs. Free quotes."
+        "Preston winter maintenance for homes and sites: gritting, blocked drains, resealing and storm repairs. Free quotes."
     )
     crumbs = [("Home", "/"), (title, None)]
     schema = "\n".join([
@@ -2460,7 +2461,7 @@ def render_winter_page():
         for question, answer in WINTER_FAQS
     )
     head = render_head(
-        title="Winter Home Maintenance in Preston | GreenFix", description=description,
+        title="Winter Property Maintenance Preston | GreenFix", description=description,
         canonical_path=WINTER_PATH, og_image=f"{DOMAIN}{GRITTING_HERO}-1280.webp", extra_schema=schema,
     )
     body = f"""{render_breadcrumb_html(crumbs)}
@@ -2470,15 +2471,15 @@ def render_winter_page():
             <h1>{title}</h1>
             <h2 class="winter-hero-subtitle">Gritting, Blocked Drains, Resealing &amp; Storm Repairs</h2>
             <div class="button-group">
-                <a href="{WINTER_QUOTE}" class="btn btn-primary">Request a Winter Home Quote</a>
-                <a href="/salt-spreading" class="btn btn-secondary">Explore Gritting</a>
+                <a href="{WINTER_QUOTE}" class="btn btn-primary">Request a Winter Quote</a>
+                <a href="/salt-spreading" class="btn btn-secondary">Commercial &amp; Car Park Gritting</a>
             </div>
         </div>
     </section>
     <section class="section-white" aria-labelledby="winter-services">
         <div class="container">
-            <h2 id="winter-services">Winter Services for Your Home</h2>
-            <p class="lede winter-intro">GreenFix Exterior Care helps householders across Preston with icy driveways and paths, blocked drains and other winter property repairs.</p>
+            <h2 id="winter-services">Winter Services for Homes and Sites</h2>
+            <p class="lede winter-intro">GreenFix Exterior Care helps homes and managed sites across Preston with icy car parks, driveways and paths, blocked drains and other winter property repairs. For commercial gritting, car park salt spreading and ice treatment, see <a href="/salt-spreading">salt spreading and gritting</a>.</p>
             <div class="grid grid-2">
                 {cards}
             </div>
@@ -2503,10 +2504,10 @@ def render_winter_page():
     </section>
     <section class="final-cta">
         <div class="container">
-            <h2>Get a Winter Quote for Your Home</h2>
+            <h2>Get a Winter Quote</h2>
             <p>Send your postcode, the work you need and any access details. Photos help us see what needs attention.</p>
             <div class="button-group">
-                <a href="{WINTER_QUOTE}" class="btn btn-primary">Request a Winter Home Quote</a>
+                <a href="{WINTER_QUOTE}" class="btn btn-primary">Request a Winter Quote</a>
                 <a href="tel:{PHONE_TEL}" class="btn btn-secondary">Call {PHONE_DISPLAY}</a>
             </div>
         </div>
@@ -2953,7 +2954,7 @@ def render_knowledge_base():
     <section class="section-white" id="winter-services">
         <div class="container">
             <h2>Preston Winter Service Catalogue</h2>
-            <p class="lede winter-intro"><a href="{WINTER_PATH}">Winter property maintenance in Preston</a> covers domestic gritting, drainage and exterior repairs for homes across Preston.</p>
+            <p class="lede winter-intro"><a href="{WINTER_PATH}">Winter property maintenance in Preston</a> covers commercial and domestic gritting, drainage and exterior repairs for homes and sites across Preston.</p>
             <div class="grid grid-2">
                 {winter_links}
             </div>
@@ -3041,7 +3042,7 @@ SECTOR_PAGES = [
         intro="GreenFix provides property maintenance for commercial premises across Preston, covering both grounds care (car park borders, communal grounds, general tidiness) and exterior repairs (fencing, paving, brickwork, drainage) that keep a business premises presentable and in good repair.",
         cards=[
             ("Grounds & Exterior Upkeep", "Scheduled grounds maintenance and exterior tidiness for offices, retail units and business premises."),
-            ("Car Parks & Access Routes", "Weed control, paving repairs and general upkeep for car parks and customer-facing access routes."),
+            ("Car Parks & Access Routes", "Weed control, paving repairs, winter gritting and general upkeep for car parks and customer-facing access routes."),
             ("Structural & Repair Work", "Fencing, gates, brickwork and paving repaired as needed, alongside routine maintenance."),
             ("One Point of Contact", "A single contractor for scheduled maintenance and one-off repairs, rather than juggling separate trades."),
         ],
@@ -3053,7 +3054,7 @@ SECTOR_PAGES = [
             ("Do you invoice for commercial accounts?",
              "Yes, we provide professional invoices and can discuss account arrangements for regular commercial clients."),
         ],
-        related=["grounds-maintenance", "repairs-and-maintenance", "fence-repairs", "paving-repairs"],
+        related=["grounds-maintenance", "repairs-and-maintenance", "fence-repairs", "paving-repairs", "salt-spreading"],
     ),
     dict(
         filename="factory-warehouse-grounds-maintenance.html",
@@ -4424,8 +4425,9 @@ def winter_chat_topics():
     return [
         (
             ("grit", "gritting", "salting", "salt spreading", "deicing", "de icing",
-             "icy path", "icy paths", "icy driveway", "icy steps", "ice on", "black ice"),
-            "Our gritting service is for private residential driveways, paths, steps, ramps and entrances across Preston. "
+             "icy path", "icy paths", "icy driveway", "icy steps", "ice on", "black ice",
+             "car park gritting", "commercial gritting", "snow", "snow removal"),
+            "Our gritting service covers car parks, business entrances, communal paths, driveways, steps, ramps and entrances across Preston. "
             "Ask about a one-off treatment or planned visits.",
             GRITTING_QUOTE, "Get a gritting quote",
         ),
@@ -4433,7 +4435,7 @@ def winter_chat_topics():
             ("gritting cost", "gritting price", "gritting prices", "price for gritting", "cost of gritting",
              "gritting cost per visit", "driveway gritting costs", "cost to grit", "price to grit"),
             gritting_faqs["How much does winter gritting in Preston cost?"],
-            GRITTING_QUOTE, "Get a home gritting quote",
+            GRITTING_QUOTE, "Get a gritting quote",
         ),
         (
             ("blocked drain", "blocked drains", "outdoor drain", "outside drain", "external drain", "gully", "gullies", "downpipe",
@@ -4474,7 +4476,7 @@ def winter_chat_topics():
         (
             ("winter property", "winter maintenance", "winter services", "winter check", "winter checks",
              "winter proof", "winterproof"),
-            answers["Can GreenFix quote for several winter jobs at my home?"],
+            answers["Can GreenFix quote for several winter jobs?"],
             WINTER_PATH, "See all winter services",
         ),
     ]
@@ -4871,8 +4873,8 @@ def build_llms_txt():
 > GreenFix Exterior Care (Greenfix Exterior Care Ltd, Companies House {COMPANY_NUMBER}) is a property maintenance and exterior repair contractor based in Preston, Lancashire. It provides painting and decorating, landlord property refreshes, grounds and garden care and exterior repairs for homeowners, landlords and businesses. New for {FOUNDED}. {INSURANCE}; Environment Agency registered waste carrier.
 
 ## Services and guide prices
-- Domestic salt spreading and winter gritting: private residential driveways, paths, steps, ramps and entrances. One-off or planned visits by agreement. {DOMAIN}/salt-spreading
-- Winter home maintenance in Preston: gritting, blocked drains, waterlogged garden and surface drainage, exterior window and door resealing, paving and storm repairs. {DOMAIN}{WINTER_PATH}
+- Commercial and domestic salt spreading and winter gritting: car parks, business entrances, communal paths, driveways, steps, ramps and entrances. One-off or planned visits by agreement. {DOMAIN}/salt-spreading
+- Winter property maintenance in Preston: gritting, blocked drains, waterlogged garden and surface drainage, exterior window and door resealing, paving and storm repairs. {DOMAIN}{WINTER_PATH}
 - Storm damage repairs: fencing, gates, roof tiles and suitable exterior repairs, subject to assessment, safe access and weather. Quotation required; contact us for availability. {DOMAIN}/storm-damage-repairs
 - Painting and decorating: interior and exterior work, quotation required. {DOMAIN}/services/painting-decorating
 - Landlord and letting agent property maintenance: rental refreshes and planned maintenance, quotation required. {DOMAIN}/services/landlord-property-maintenance
@@ -4887,7 +4889,7 @@ Guide "from" prices, confirmed after a free assessment.
 - Quotation only: exterior structural repairs, general repairs and maintenance, residential property maintenance, planned preventative maintenance, drone property inspections.
 
 ## Winter service catalogue
-- Domestic gritting and salt spreading: {DOMAIN}/salt-spreading
+- Commercial and domestic gritting and salt spreading: {DOMAIN}/salt-spreading
 - Blocked outside drains, gullies and downpipes: {DOMAIN}/drain-repairs
 - Garden drainage, pooling and waterlogged lawns, channel drains, French drains and soakaways: {DOMAIN}/drainage-repairs
 - General exterior repairs and maintenance: {DOMAIN}/repairs-and-maintenance
@@ -4897,7 +4899,7 @@ Guide "from" prices, confirmed after a free assessment.
 - Leaf and garden debris clearance: {DOMAIN}/garden-tidy-ups
 - Frost-damaged brickwork and pointing: {DOMAIN}/brick-repointing
 - Planned winter home checks: {DOMAIN}/planned-preventative-maintenance
-- For a quote, share your home postcode, the areas to treat or repair and how to access them. For gritting, include whether it is one visit or planned cover.
+- For a quote, share the site or home postcode, the areas to treat or repair and how to access them. For gritting, include whether it is one visit or planned cover.
 
 ## Who we work with
 Homeowners, landlords, property managers, supermarkets, retail parks, business parks, nursing homes, council premises, warehouses, factories, schools, clinics, hospitality, churches and other privately managed premises.
