@@ -19,4 +19,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://greenfixexterior-care.co.uk/sitemap.xml
+Sitemap: https://greenfix-ext-care.co.uk/sitemap.xml

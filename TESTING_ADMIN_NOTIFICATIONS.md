@@ -18,8 +18,8 @@ curl -X POST http://localhost:8888/.netlify/functions/admin-notify \
 
 Direct function test (deployed)
 1. Deploy to Netlify. Ensure Netlify environment variables include at minimum:
-   - `ADMIN_NOTIFICATION_EMAIL` = admin@greenfixexterior-care.co.uk
-  - `APP_BASE_URL` = https://portal.greenfixexterior-care.co.uk
+   - `ADMIN_NOTIFICATION_EMAIL` = admin@greenfix-ext-care.co.uk
+  - `APP_BASE_URL` = https://portal.greenfix-ext-care.co.uk
    - `RESEND_API_KEY` (if using Resend)
    - `EMAIL_FROM`
 2. Call the function URL: `https://<your-site>/.netlify/functions/admin-notify` with the same curl payload as above.
