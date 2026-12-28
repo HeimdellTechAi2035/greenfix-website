@@ -64,7 +64,7 @@
 
 ### Custom Domain Setup
 1. Go to Site Settings → Domain management
-2. Add your custom domain (e.g., greenfixexterior-care.co.uk)
+2. Add your custom domain (e.g., greenfix-ext-care.co.uk)
 3. Update DNS records as instructed by Netlify
 
 ### Form Submissions (Netlify Forms)
